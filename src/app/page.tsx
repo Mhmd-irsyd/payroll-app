@@ -1,65 +1,144 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import React, { useState } from 'react';
+import { useAuth } from '@/lib/context/AuthContext';
+import { Mail, Lock, LogIn, Zap } from 'lucide-react';
+
+export default function LoginPage() {
+  const { signIn, loading } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg('');
+    setIsSubmitting(true);
+
+    if (!email || !password) {
+      setErrorMsg('Email dan Password wajib diisi.');
+      setIsSubmitting(false);
+      return;
+    }
+
+    const result = await signIn(email, password);
+    if (!result.success) {
+      setErrorMsg(result.error || 'Login gagal.');
+    }
+    setIsSubmitting(false);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main
+      style={{ minHeight: '100vh', background: '#0a0c13' }}
+      className="flex flex-col justify-center items-center px-4"
+    >
+      {/* Ambient Glow */}
+      <div style={{
+        position: 'fixed', top: '15%', left: '50%', transform: 'translateX(-50%)',
+        width: '700px', height: '400px',
+        background: 'radial-gradient(ellipse, rgba(79,114,255,0.05) 0%, transparent 70%)',
+        pointerEvents: 'none', zIndex: 0
+      }} />
+
+      <div style={{ width: '100%', maxWidth: '380px', position: 'relative', zIndex: 1 }}>
+
+        {/* Logo */}
+        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+          <div style={{
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+            width: '50px', height: '50px', borderRadius: '14px',
+            background: 'rgba(79,114,255,0.1)', border: '1px solid rgba(79,114,255,0.2)',
+            marginBottom: '1rem'
+          }}>
+            <Zap style={{ width: '22px', height: '22px', color: '#4f72ff' }} />
+          </div>
+          <h1 style={{
+            fontSize: '1.5rem', fontWeight: 800, color: '#e8eaf6',
+            letterSpacing: '-0.02em', marginBottom: '0.25rem'
+          }}>
+            Sistem Penggajian
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p style={{ fontSize: '0.78rem', color: '#4a5270', fontWeight: 500 }}>
+            Analis Program BNSP · SKM-2019-62010-02
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Card */}
+        <div className="card" style={{ padding: '1.75rem' }}>
+
+          {errorMsg && (
+            <div className="alert-error" style={{ marginBottom: '1.25rem' }}>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#f87171', flexShrink: 0 }} />
+              {errorMsg}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div>
+              <label style={{
+                display: 'block', fontSize: '0.68rem', fontWeight: 700, color: '#5a6380',
+                textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.5rem'
+              }}>
+                Email
+              </label>
+              <div style={{ position: 'relative' }}>
+                <Mail style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', width: '14px', height: '14px', color: '#4a5270' }} />
+                <input
+                  type="email"
+                  id="login-email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="nama@perusahaan.com"
+                  autoComplete="email"
+                  className="input-field input-field-icon"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label style={{
+                display: 'block', fontSize: '0.68rem', fontWeight: 700, color: '#5a6380',
+                textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.5rem'
+              }}>
+                Kata Sandi
+              </label>
+              <div style={{ position: 'relative' }}>
+                <Lock style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', width: '14px', height: '14px', color: '#4a5270' }} />
+                <input
+                  type="password"
+                  id="login-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  autoComplete="current-password"
+                  className="input-field input-field-icon"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="login-submit"
+              className="btn-primary"
+              style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem', padding: '0.8rem' }}
+              disabled={loading || isSubmitting}
+            >
+              <LogIn style={{ width: '15px', height: '15px' }} />
+              {isSubmitting ? 'Memproses...' : 'Masuk'}
+            </button>
+          </form>
+
+          <p style={{ fontSize: '0.68rem', color: '#2d3660', textAlign: 'center', marginTop: '1.25rem', lineHeight: 1.5 }}>
+            Hubungi administrator jika Anda lupa kata sandi atau belum memiliki akun.
+          </p>
         </div>
-      </main>
-    </div>
+
+        <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.68rem', color: '#1e2440' }}>
+          PT. Antigravity Teknologi · Sistem Penggajian v1.0
+        </p>
+      </div>
+    </main>
   );
 }
