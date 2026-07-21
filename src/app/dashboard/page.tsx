@@ -228,31 +228,33 @@ export default function DashboardPage() {
                 Belum ada slip gaji yang diterbitkan untuk akun Anda.
               </div>
             ) : (
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Periode</th>
-                    <th>Gaji Bersih</th>
-                    <th>Status</th>
-                    <th style={{ textAlign: 'center' }}>Aksi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {payslips.map(ps => (
-                    <tr key={ps.id}>
-                      <td style={{ fontWeight: 600, color: '#e8eaf6' }}>{MONTHS[ps.period_month]} {ps.period_year}</td>
-                      <td style={{ fontWeight: 700, color: '#34d399' }}>{formatIDR(ps.net_salary)}</td>
-                      <td><span className={ps.status === 'paid' ? 'badge badge-success' : 'badge badge-draft'}>{ps.status === 'paid' ? 'Dibayar' : 'Draft'}</span></td>
-                      <td style={{ textAlign: 'center' }}>
-                        <button onClick={() => setSelectedPayslip(ps)} className="btn-secondary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.875rem' }}>
-                          <Printer style={{ width: '12px', height: '12px' }} />
-                          Cetak
-                        </button>
-                      </td>
+              <div style={{ overflowX: 'auto' }}>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Periode</th>
+                      <th>Gaji Bersih</th>
+                      <th>Status</th>
+                      <th style={{ textAlign: 'center' }}>Aksi</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {payslips.map(ps => (
+                      <tr key={ps.id}>
+                        <td style={{ fontWeight: 600, color: '#e8eaf6', whiteSpace: 'nowrap' }}>{MONTHS[ps.period_month]} {ps.period_year}</td>
+                        <td style={{ fontWeight: 700, color: '#34d399', whiteSpace: 'nowrap' }}>{formatIDR(ps.net_salary)}</td>
+                        <td><span className={ps.status === 'paid' ? 'badge badge-success' : 'badge badge-draft'}>{ps.status === 'paid' ? 'Dibayar' : 'Draft'}</span></td>
+                        <td style={{ textAlign: 'center' }}>
+                          <button onClick={() => setSelectedPayslip(ps)} className="btn-secondary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.875rem', whiteSpace: 'nowrap' }}>
+                            <Printer style={{ width: '12px', height: '12px' }} />
+                            Cetak
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </div>
         </div>
