@@ -399,6 +399,119 @@ select {
   padding-right: 2rem;
 }
 
+/* ===================== RESPONSIVE LAYOUT CLASSES ===================== */
+
+/* Grid: chart + quick links (admin dashboard) */
+.grid-chart-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 1rem;
+}
+
+/* Grid: employee profile + slip history */
+.grid-employee-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Grid: payroll input + profiling console */
+.grid-payroll-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1rem;
+}
+
+/* Main page content area */
+.main-page-content {
+  flex: 1;
+  padding: 1.75rem 2rem;
+  overflow-y: auto;
+}
+
+/* Payroll employee input row — wraps on small screens */
+.payroll-input-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.payroll-input-controls {
+  display: flex;
+  gap: 0.875rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ===================== MEDIA QUERIES ===================== */
+
+/* Tablet landscape and below (≤ 1024px) */
+@media (max-width: 1024px) {
+  .grid-chart-layout,
+  .grid-payroll-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet portrait and below (≤ 768px) */
+@media (max-width: 768px) {
+  .grid-employee-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .main-page-content {
+    padding: 1rem;
+  }
+}
+
+/* Mobile phones (≤ 480px) */
+@media (max-width: 480px) {
+  .main-page-content {
+    padding: 0.75rem;
+  }
+
+  .payroll-input-row {
+    flex-wrap: wrap;
+  }
+
+  .payroll-input-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  /* Prevent iOS auto-zoom on input focus (requires font-size ≥ 16px) */
+  .input-field,
+  select,
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"] {
+    font-size: 16px !important;
+  }
+
+  /* Touch-friendly tap targets (44px minimum) */
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    min-height: 44px;
+  }
+
+  .nav-link {
+    min-height: 44px;
+  }
+
+  /* Tighter table cells on small screens */
+  .data-table thead th {
+    padding: 0.75rem 0.875rem;
+  }
+
+  .data-table tbody td {
+    padding: 0.75rem 0.875rem;
+  }
+}
+
 select:focus { border-color: #4f72ff; }
 select option { background: #151929; }
 

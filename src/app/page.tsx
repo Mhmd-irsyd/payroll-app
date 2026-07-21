@@ -37,7 +37,7 @@ export default function LoginPage() {
       {/* Ambient Glow */}
       <div style={{
         position: 'fixed', top: '15%', left: '50%', transform: 'translateX(-50%)',
-        width: '700px', height: '400px',
+        width: 'min(700px, 100vw)', height: '400px',
         background: 'radial-gradient(ellipse, rgba(79,114,255,0.05) 0%, transparent 70%)',
         pointerEvents: 'none', zIndex: 0
       }} />

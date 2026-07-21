@@ -242,7 +242,7 @@ export default function PayrollProcessingPage() {
       )}
 
       {/* Main Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: '1rem' }}>
+      <div className="grid-payroll-layout">
         {/* Input Table */}
         <div className="card" style={{ overflow: 'hidden' }}>
           <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #1a1f33' }}>
@@ -259,8 +259,7 @@ export default function PayrollProcessingPage() {
             ) : employees.map((emp, i) => {
               const input = inputs[emp.id] || { overtimeHours: 0, absentDays: 0 };
               return (
-                <div key={emp.id} style={{
-                  display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem',
+                <div key={emp.id} className="payroll-input-row" style={{
                   padding: '0.875rem 0',
                   borderBottom: i < employees.length - 1 ? '1px solid #111428' : 'none',
                 }}>
@@ -273,16 +272,18 @@ export default function PayrollProcessingPage() {
                       <div style={{ fontSize: '0.68rem', color: '#4a5270', fontWeight: 600 }}>{emp.position} · {emp.ptkp_type}</div>
                     </div>
                   </div>
-                  <div style={{ display: 'flex', gap: '0.875rem', alignItems: 'center', flexShrink: 0 }}>
+                  <div className="payroll-input-controls">
                     <div style={{ textAlign: 'center' }}>
                       <label style={{ display: 'block', fontSize: '0.6rem', color: '#4a5270', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.3rem' }}>Lembur (jam)</label>
                       <input type="number" style={smallInput} value={input.overtimeHours} min={0}
-                        onChange={e => handleInputChange(emp.id, 'overtimeHours', e.target.value)} />
+                        onChange={e => handleInputChange(emp.id, 'overtimeHours', e.target.value)}
+                        onWheel={e => e.currentTarget.blur()} />
                     </div>
                     <div style={{ textAlign: 'center' }}>
                       <label style={{ display: 'block', fontSize: '0.6rem', color: '#4a5270', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.3rem' }}>Mangkir (hari)</label>
                       <input type="number" style={smallInput} value={input.absentDays} min={0}
-                        onChange={e => handleInputChange(emp.id, 'absentDays', e.target.value)} />
+                        onChange={e => handleInputChange(emp.id, 'absentDays', e.target.value)}
+                        onWheel={e => e.currentTarget.blur()} />
                     </div>
                   </div>
                 </div>

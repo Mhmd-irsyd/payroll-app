@@ -164,8 +164,8 @@ export default function EmployeesPage() {
 
       {/* Table Card */}
       <div className="card" style={{ overflow: 'hidden' }}>
-        <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid #1a1f33', display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-          <div style={{ position: 'relative', flex: '0 0 280px' }}>
+        <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid #1a1f33', display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div style={{ position: 'relative', flex: '1 1 200px', maxWidth: '280px', minWidth: 0 }}>
             <Search style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', width: '14px', height: '14px', color: '#4a5270' }} />
             <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Cari nama atau NIP..."
               style={{ ...inputStyle, paddingLeft: '2.25rem' }} />

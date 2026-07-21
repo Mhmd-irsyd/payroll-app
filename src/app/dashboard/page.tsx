@@ -129,7 +129,7 @@ export default function DashboardPage() {
           )}
 
           {/* Chart + Quick Links */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '1rem' }}>
+          <div className="grid-chart-layout">
             <div className="card" style={{ padding: '1.5rem' }}>
               <div style={{ marginBottom: '1.25rem' }}>
                 <h3 style={{ fontSize: '0.875rem', fontWeight: 700, color: '#c0c8e8', marginBottom: '0.25rem' }}>Tren Pengeluaran Gaji (Bersih)</h3>
@@ -184,7 +184,7 @@ export default function DashboardPage() {
         </>
       ) : (
         /* EMPLOYEE VIEW */
-        <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: '1.25rem', alignItems: 'start' }}>
+        <div className="grid-employee-layout">
           {/* Profile Card */}
           <div className="card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -277,7 +277,7 @@ export default function DashboardPage() {
                   Slip Gaji Karyawan
                 </div>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.4rem', marginBottom: '1rem', fontSize: '0.75rem', paddingBottom: '0.75rem', borderBottom: '1px solid #eee' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.4rem', marginBottom: '1rem', fontSize: '0.75rem', paddingBottom: '0.75rem', borderBottom: '1px solid #eee' }}>
                 <div><span style={{ color: '#888' }}>Nama   : </span><strong>{selectedPayslip.full_name}</strong></div>
                 <div style={{ textAlign: 'right' }}><span style={{ color: '#888' }}>Periode: </span><strong>{MONTHS[selectedPayslip.period_month]} {selectedPayslip.period_year}</strong></div>
                 <div><span style={{ color: '#888' }}>NIP    : </span><strong>{selectedPayslip.nip}</strong></div>
